@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "188706254401",
+    "project_id": "voiceclass-29816",
+    "storage_bucket": "voiceclass-29816.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:188706254401:android:95be410b0de4d15fb0e0c0",
+        "android_client_info": {
+          "package_name": "com.example.voiceclass"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA1zhqiKynB8ICasQdvo7rWearpTQFyP1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">VoiceClass</string>
+    <string name="error_enter_full_name">Please enter your full name</string>
+    <string name="error_valid_student_id">Enter a valid numeric Student ID</string>
+    <string name="error_valid_email">Enter a valid email address</string>
+    <string name="error_password_length">Password must contain at least 6 characters</string>
+    <string name="error_passwords_do_not_match">Passwords do not match</string>
+    <string name="btn_creating_account">Creating account…</string>
+    <string name="btn_create_account">Create account</string>
+    <string name="error_account_creation_failed">Account creation failed</string>
+    <string name="error_user_info_unavailable">Account created, but user information is unavailable. Please sign in.</string>
+    <string name="msg_account_created_success">Account created successfully. Please sign in.</string>
+    <string name="error_profile_save_failed">Account created, but profile saving failed. Contact support before registering again.</string>
+</resources>
