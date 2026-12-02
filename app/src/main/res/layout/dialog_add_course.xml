@@ -3,127 +3,197 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="24dp"
-    android:background="#FFFFFF">
+    android:background="@drawable/bg_bottom_sheet">
 
-    <TextView
+    <!-- Top Drag Handle -->
+    <View
+        android:layout_width="36dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="8dp"
+        android:background="@color/color_border" />
+
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Add New Course"
-        android:textColor="#292431"
-        android:textSize="20sp"
-        android:textStyle="bold" />
+        android:fillViewport="true">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="Enter course details to add to your enrolled courses."
-        android:textColor="#817B89"
-        android:textSize="13sp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/screen_margin">
 
-    <!-- Course Code Input -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:text="Course Code *"
-        android:textColor="#292431"
-        android:textSize="12sp"
-        android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tvDialogCourseHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Add new course"
+                android:textColor="@color/color_text_primary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
 
-    <EditText
-        android:id="@+id/etDialogCourseCode"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginTop="6dp"
-        android:hint="e.g. CSC508"
-        android:inputType="textCapCharacters"
-        android:singleLine="true"
-        android:paddingStart="14dp"
-        android:paddingEnd="14dp"
-        android:textColor="#292431"
-        android:textSize="14sp"
-        android:background="@drawable/bg_input_field" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Enter course schedule and venue details."
+                android:textColor="@color/color_text_secondary"
+                android:textSize="14sp" />
 
-    <!-- Course Name Input -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Course Name *"
-        android:textColor="#292431"
-        android:textSize="12sp"
-        android:textStyle="bold" />
+            <!-- Course Code Input -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Course code *"
+                android:textColor="@color/color_text_primary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
 
-    <EditText
-        android:id="@+id/etDialogCourseName"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginTop="6dp"
-        android:hint="e.g. Data Structures &amp; Algorithms"
-        android:inputType="textCapWords"
-        android:singleLine="true"
-        android:paddingStart="14dp"
-        android:paddingEnd="14dp"
-        android:textColor="#292431"
-        android:textSize="14sp"
-        android:background="@drawable/bg_input_field" />
+            <EditText
+                android:id="@+id/etDialogCourseCode"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/input_min_height"
+                android:layout_marginTop="8dp"
+                android:hint="e.g. CSC508"
+                android:inputType="textCapCharacters"
+                android:singleLine="true"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="@color/color_text_primary"
+                android:textColorHint="@color/color_text_tertiary"
+                android:textSize="15sp"
+                android:background="@drawable/bg_input_field" />
 
-    <!-- Lecturer Name Input (Optional) -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Lecturer Name (Optional)"
-        android:textColor="#292431"
-        android:textSize="12sp"
-        android:textStyle="bold" />
+            <!-- Course Name Input -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Course name *"
+                android:textColor="@color/color_text_primary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
 
-    <EditText
-        android:id="@+id/etDialogLecturerName"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginTop="6dp"
-        android:hint="e.g. Dr. Ahmad Razak"
-        android:inputType="textCapWords"
-        android:singleLine="true"
-        android:paddingStart="14dp"
-        android:paddingEnd="14dp"
-        android:textColor="#292431"
-        android:textSize="14sp"
-        android:background="@drawable/bg_input_field" />
+            <EditText
+                android:id="@+id/etDialogCourseName"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/input_min_height"
+                android:layout_marginTop="8dp"
+                android:hint="e.g. Data Structures &amp; Algorithms"
+                android:inputType="textCapWords"
+                android:singleLine="true"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="@color/color_text_primary"
+                android:textColorHint="@color/color_text_tertiary"
+                android:textSize="15sp"
+                android:background="@drawable/bg_input_field" />
 
-    <!-- Buttons Row -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:orientation="horizontal"
-        android:gravity="end">
+            <!-- Lecturer Name Input (Optional) -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Lecturer name (optional)"
+                android:textColor="@color/color_text_primary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
 
-        <Button
-            android:id="@+id/btnDialogCancel"
-            android:layout_width="wrap_content"
-            android:layout_height="46dp"
-            android:text="Cancel"
-            android:textAllCaps="false"
-            android:textColor="#602D8A"
-            android:textSize="14sp"
-            style="?attr/borderlessButtonStyle" />
+            <EditText
+                android:id="@+id/etDialogLecturerName"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/input_min_height"
+                android:layout_marginTop="8dp"
+                android:hint="e.g. Dr. Farah Aziz"
+                android:inputType="textCapWords"
+                android:singleLine="true"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="@color/color_text_primary"
+                android:textColorHint="@color/color_text_tertiary"
+                android:textSize="15sp"
+                android:background="@drawable/bg_input_field" />
 
-        <Button
-            android:id="@+id/btnDialogSave"
-            android:layout_width="wrap_content"
-            android:layout_height="46dp"
-            android:layout_marginStart="8dp"
-            android:text="Save Course"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            android:textSize="14sp"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
-            android:backgroundTint="#602D8A" />
-    </LinearLayout>
+            <!-- Class Schedule Time Input -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Class schedule time (optional)"
+                android:textColor="@color/color_text_primary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etDialogClassTime"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/input_min_height"
+                android:layout_marginTop="8dp"
+                android:hint="e.g. Mon · 10:00 AM - 12:00 PM"
+                android:inputType="text"
+                android:singleLine="true"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="@color/color_text_primary"
+                android:textColorHint="@color/color_text_tertiary"
+                android:textSize="15sp"
+                android:background="@drawable/bg_input_field" />
+
+            <!-- Class Venue Input -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Class venue / room (optional)"
+                android:textColor="@color/color_text_primary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etDialogVenue"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/input_min_height"
+                android:layout_marginTop="8dp"
+                android:hint="e.g. Makmal 3, Blok Akademik 2"
+                android:inputType="textCapWords"
+                android:singleLine="true"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="@color/color_text_primary"
+                android:textColorHint="@color/color_text_tertiary"
+                android:textSize="15sp"
+                android:background="@drawable/bg_input_field" />
+
+            <!-- Buttons Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnDialogCancel"
+                    style="@style/Widget.App.Button.Secondary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:text="Cancel" />
+
+                <Button
+                    android:id="@+id/btnDialogSave"
+                    style="@style/Widget.App.Button.Primary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:text="Save course" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
 </LinearLayout>

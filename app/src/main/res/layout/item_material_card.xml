@@ -5,6 +5,8 @@
     android:layout_marginBottom="14dp"
     android:orientation="horizontal"
     android:padding="16dp"
+    android:clickable="true"
+    android:focusable="true"
     android:background="@drawable/bg_course_preview">
 
     <TextView
@@ -64,5 +66,19 @@
             android:textColor="#817B89"
             android:textSize="12sp" />
     </LinearLayout>
+
+    <TextView
+        android:id="@+id/btnCardOptions"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="8dp"
+        android:gravity="center"
+        android:text="⋮"
+        android:textColor="#817B89"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="?attr/selectableItemBackgroundBorderless" />
 
 </LinearLayout>

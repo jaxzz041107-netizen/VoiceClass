@@ -2,23 +2,25 @@ package com.example.voiceclass
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
-import android.util.Patterns
+import android.text.Editable
+import android.text.TextWatcher
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.voiceclass.data.FirestoreManager
+import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthUserCollisionException
 import com.google.firebase.database.FirebaseDatabase
 
-class RegisterActivity : AppCompatActivity() {
+class RegisterActivity : BaseActivity() {
 
     private lateinit var auth: FirebaseAuth
     private lateinit var database: FirebaseDatabase
 
     companion object {
-        private const val TAG = "VoiceClassDB"
         private const val DB_URL = "https://voiceclass-29816-default-rtdb.asia-southeast1.firebasedatabase.app"
     }
 
@@ -29,122 +31,105 @@ class RegisterActivity : AppCompatActivity() {
         auth = FirebaseAuth.getInstance()
         database = FirebaseDatabase.getInstance(DB_URL)
 
-        val nameInput = findViewById<EditText>(R.id.etRegisterName)
-        val studentIdInput = findViewById<EditText>(R.id.etRegisterStudentId)
-        val emailInput = findViewById<EditText>(R.id.etRegisterEmail)
-        val passwordInput = findViewById<EditText>(R.id.etRegisterPassword)
+        val btnBack = findViewById<View>(R.id.btnTopBarBack) ?: findViewById<View>(R.id.btnBack)
+        val tvTopBarTitle = findViewById<TextView>(R.id.tvTopBarTitle)
+        tvTopBarTitle?.text = "Sign up"
+        val fullNameInput = findViewById<EditText>(R.id.etFullName)
+        val studentIdInput = findViewById<EditText>(R.id.etStudentId)
+        val tvDerivedEmailHint = findViewById<TextView>(R.id.tvDerivedEmailHint)
+        val passwordInput = findViewById<EditText>(R.id.etPassword)
         val confirmPasswordInput = findViewById<EditText>(R.id.etConfirmPassword)
-        val createAccountButton = findViewById<Button>(R.id.btnCreateAccount)
-        val backToSignIn = findViewById<TextView>(R.id.tvBackToSignIn)
+        val registerButton = findViewById<Button>(R.id.btnRegister)
+        val signInLink = findViewById<TextView>(R.id.tvGoToSignIn)
+        val layoutErrorBanner = findViewById<View>(R.id.layoutErrorBanner)
+        val tvErrorBannerText = findViewById<TextView>(R.id.tvErrorBannerText)
 
-        backToSignIn.setOnClickListener {
-            finish()
-        }
+        btnBack?.setOnClickListener { finish() }
+        signInLink?.setOnClickListener { finish() }
 
-        createAccountButton.setOnClickListener {
-            val name = nameInput.text.toString().trim()
+        studentIdInput?.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                val input = s?.toString()?.trim().orEmpty()
+                tvDerivedEmailHint?.text = "Your UiTM email: ${StudentIdMapper.toEmail(input.ifBlank { "2024123456" })}"
+            }
+            override fun afterTextChanged(s: Editable?) = Unit
+        })
+
+        registerButton?.setOnClickListener {
+            val fullName = fullNameInput.text.toString().trim()
             val studentId = studentIdInput.text.toString().trim()
-            val email = emailInput.text.toString().trim()
             val password = passwordInput.text.toString()
             val confirmPassword = confirmPasswordInput.text.toString()
 
-            // Validate name
-            if (name.isBlank()) {
-                nameInput.error = getString(R.string.error_enter_full_name)
-                nameInput.requestFocus()
+            layoutErrorBanner.visibility = View.GONE
+
+            if (fullName.isBlank()) {
+                fullNameInput.error = "Full name is required"
+                fullNameInput.requestFocus()
                 return@setOnClickListener
             }
 
-            // Validate Student ID
-            if (studentId.isBlank() || !studentId.all { it.isDigit() }) {
-                studentIdInput.error = getString(R.string.error_valid_student_id)
+            if (!StudentIdMapper.isValidStudentId(studentId)) {
+                studentIdInput.error = "Enter your 10-digit student ID"
                 studentIdInput.requestFocus()
                 return@setOnClickListener
             }
 
-            // Validate email
-            if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-                emailInput.error = getString(R.string.error_valid_email)
-                emailInput.requestFocus()
-                return@setOnClickListener
-            }
-
-            // Validate password
-            if (password.length < 6) {
-                passwordInput.error = getString(R.string.error_password_length)
+            if (password.length < 8) {
+                passwordInput.error = "Password must be at least 8 characters"
                 passwordInput.requestFocus()
                 return@setOnClickListener
             }
 
-            // Validate confirmation
             if (password != confirmPassword) {
-                confirmPasswordInput.error = getString(R.string.error_passwords_do_not_match)
+                confirmPasswordInput.error = "Passwords do not match"
                 confirmPasswordInput.requestFocus()
                 return@setOnClickListener
             }
 
-            createAccountButton.isEnabled = false
-            createAccountButton.setText(R.string.btn_creating_account)
+            registerButton.isEnabled = false
+            registerButton.text = "Creating account..."
+
+            val email = StudentIdMapper.toEmail(studentId)
 
             auth.createUserWithEmailAndPassword(email, password)
                 .addOnCompleteListener { task ->
-                    if (!task.isSuccessful) {
-                        createAccountButton.isEnabled = true
-                        createAccountButton.setText(R.string.btn_create_account)
+                    if (task.isSuccessful) {
+                        val uid = auth.currentUser?.uid
+                        if (uid != null) {
+                            val user = User(
+                                uid = uid,
+                                fullName = fullName,
+                                studentId = studentId,
+                                email = email
+                            )
+                            database.reference.child("users").child(uid).setValue(user)
+                            FirestoreManager.saveUserProfile(user) { _, _ -> }
+                        }
 
-                        Toast.makeText(
-                            this,
-                            task.exception?.localizedMessage
-                                ?: getString(R.string.error_account_creation_failed),
-                            Toast.LENGTH_LONG
-                        ).show()
-                        return@addOnCompleteListener
-                    }
-
-                    val uid = auth.currentUser?.uid
-                    if (uid != null) {
-                        val userProfile = mapOf(
-                            "fullName" to name,
-                            "studentId" to studentId,
-                            "email" to email
-                        )
-
-                        database.getReference("users")
-                            .child(uid)
-                            .setValue(userProfile)
-                            .addOnSuccessListener {
-                                Log.d(TAG, "Student profile successfully written to Realtime Database at users/$uid")
-                            }
-                            .addOnFailureListener { error ->
-                                Log.e(TAG, "Failed to write student profile to Realtime Database: ${error.message}", error)
-                            }
+                        val intent = Intent(this, AccountCreatedActivity::class.java)
+                        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                        startActivity(intent)
+                        finish()
                     } else {
-                        Log.e(TAG, "Registration succeeded but Auth UID is null")
+                        registerButton.isEnabled = true
+                        registerButton.text = "Sign up"
+
+                        val exception = task.exception
+                        val msg = when (exception) {
+                            is FirebaseAuthUserCollisionException ->
+                                "This student ID is already registered"
+                            is FirebaseNetworkException ->
+                                "No internet connection, try again"
+                            else ->
+                                exception?.localizedMessage?.ifBlank { "This student ID is already registered" }
+                                    ?: "This student ID is already registered"
+                        }
+                        tvErrorBannerText.text = msg
+                        layoutErrorBanner.visibility = View.VISIBLE
                     }
-
-                    // Reset button state
-                    createAccountButton.isEnabled = true
-                    createAccountButton.setText(R.string.btn_create_account)
-
-                    Toast.makeText(
-                        this,
-                        "Account created successfully!",
-                        Toast.LENGTH_SHORT
-                    ).show()
-
-                    // Navigate immediately to HomeActivity
-                    val intent = Intent(this, HomeActivity::class.java)
-                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                    startActivity(intent)
-                    finish()
                 }
         }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        val createAccountButton = findViewById<Button>(R.id.btnCreateAccount)
-        createAccountButton?.isEnabled = true
-        createAccountButton?.setText(R.string.btn_create_account)
     }
 }

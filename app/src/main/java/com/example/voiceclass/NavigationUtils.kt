@@ -2,26 +2,35 @@ package com.example.voiceclass
 
 import android.app.Activity
 import android.content.Intent
-import com.google.android.material.bottomnavigation.BottomNavigationView
+import androidx.appcompat.app.AppCompatActivity
 
-fun Activity.setupBottomNavigation(bottomNavigationView: BottomNavigationView, currentItemId: Int) {
-    bottomNavigationView.selectedItemId = currentItemId
+fun AppCompatActivity.setupBottomNavigation(
+    bottomNav: VoiceClassBottomNavView,
+    currentItemId: Int,
+    screenName: String = ""
+) {
+    bottomNav.selectedItemId = currentItemId
 
-    bottomNavigationView.setOnItemSelectedListener { item ->
-        if (item.itemId == currentItemId) return@setOnItemSelectedListener true
+    bottomNav.setOnItemSelectedListener { itemId ->
+        if (itemId == R.id.nav_voice) {
+            VoiceBottomSheetDialogFragment.toggle(this, screenName)
+            return@setOnItemSelectedListener false
+        }
 
-        val targetClass: Class<out Activity>? = when (item.itemId) {
+        if (itemId == currentItemId) return@setOnItemSelectedListener true
+
+        val targetClass: Class<out Activity>? = when (itemId) {
             R.id.nav_home -> HomeActivity::class.java
             R.id.nav_courses -> CoursesActivity::class.java
-            R.id.nav_voice -> VoiceActivity::class.java
             R.id.nav_schedule -> ScheduleActivity::class.java
             R.id.nav_tasks -> TasksActivity::class.java
             else -> null
         }
 
         if (targetClass != null) {
-            val intent = Intent(this, targetClass)
-            intent.flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+            val intent = Intent(this, targetClass).apply {
+                flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+            }
             startActivity(intent)
             @Suppress("DEPRECATION")
             overridePendingTransition(0, 0)

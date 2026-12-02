@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="16dp"
+    android:layout_marginBottom="@dimen/card_gap"
     android:orientation="vertical"
-    android:padding="18dp"
-    android:background="@drawable/bg_course_preview">
+    android:padding="@dimen/card_padding"
+    android:background="@drawable/bg_card_surface">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -14,18 +15,86 @@
         android:orientation="horizontal">
 
         <TextView
-            android:id="@+id/tvCardCourseCode"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="CSC508"
-            android:textColor="#602D8A"
+            android:id="@+id/tvCardCourseCodeBadge"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:text="CSC\n508"
+            android:textColor="@color/color_primary"
             android:textSize="12sp"
             android:textStyle="bold"
-            android:paddingStart="8dp"
-            android:paddingEnd="8dp"
-            android:paddingTop="3dp"
-            android:paddingBottom="3dp"
-            android:background="#F0E6F7" />
+            android:background="@drawable/bg_pill_badge" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvCardCourseCode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CSC 508"
+                android:textColor="@color/color_primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvCardCourseName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Data Structures"
+                android:textColor="@color/color_text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvCardLecturerName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Dr. Farah Aziz"
+                android:textColor="@color/color_text_secondary"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_chevron_right"
+            app:tint="@color/color_text_tertiary" />
+    </LinearLayout>
+
+    <!-- Progress Indicator Bar (4dp tall, border track, primary fill) -->
+    <ProgressBar
+        android:id="@+id/pbCardProgress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:layout_marginTop="16dp"
+        android:progress="0"
+        android:max="100"
+        android:progressTint="@color/color_primary"
+        android:progressBackgroundTint="@color/color_border" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvCardProgressText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0 of 0 · No notes yet"
+            android:textColor="@color/color_text_secondary"
+            android:textSize="12sp" />
 
         <View
             android:layout_width="0dp"
@@ -33,42 +102,20 @@
             android:layout_weight="1" />
 
         <TextView
-            android:id="@+id/tvCardStatus"
+            android:id="@+id/tvCardClassTime"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Enrolled"
-            android:textColor="#817B89"
-            android:textSize="11sp" />
+            android:text="Mon · 10 AM–12 PM"
+            android:textColor="@color/color_text_secondary"
+            android:textSize="12sp" />
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/tvCardCourseName"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:text="Data Structures &amp; Algorithms"
-        android:textColor="#292431"
-        android:textSize="18sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:id="@+id/tvCardLecturerName"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:text="Lecturer: Dr. Ahmad Razak"
-        android:textColor="#817B89"
-        android:textSize="13sp" />
 
     <Button
         android:id="@+id/btnCardViewMaterials"
+        style="@style/Widget.App.Button.Primary"
         android:layout_width="match_parent"
-        android:layout_height="44dp"
-        android:layout_marginTop="14dp"
-        android:text="View Materials"
-        android:textAllCaps="false"
-        android:textColor="#FFFFFF"
-        android:textSize="13sp"
-        android:backgroundTint="#602D8A" />
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="View course" />
 
 </LinearLayout>
