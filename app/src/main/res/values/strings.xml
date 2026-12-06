@@ -11,4 +11,6 @@
     <string name="error_user_info_unavailable">Account created, but user information is unavailable. Please sign in.</string>
     <string name="msg_account_created_success">Account created successfully. Please sign in.</string>
     <string name="error_profile_save_failed">Account created, but profile saving failed. Contact support before registering again.</string>
+    <string name="action_back">Back</string>
+    <string name="action_try_again">Try again</string>
 </resources>

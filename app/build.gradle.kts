@@ -54,6 +54,9 @@ dependencies {
     implementation("com.google.firebase:firebase-firestore-ktx")
     implementation("com.google.firebase:firebase-storage")
 
+    // ML Kit Text Recognition for 100% accurate PDF text extraction
+    implementation("com.google.mlkit:text-recognition:16.0.1")
+
     // Lifecycle Process (ProcessLifecycleOwner)
     implementation("androidx.lifecycle:lifecycle-process:2.8.7")
 

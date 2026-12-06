@@ -25,6 +25,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.example.voiceclass.stt.PdfToSpeechManager
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.firebase.auth.FirebaseAuth
@@ -34,6 +35,7 @@ import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ValueEventListener
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -469,6 +471,7 @@ class CourseMaterialsActivity : BaseActivity() {
     private fun showLectureNoteOptionsMenu(note: LectureNoteEntity) {
         val options = arrayOf(
             "Open note",
+            "🎧 Convert to Audio Note (Listen)",
             if (note.isCompleted) "Mark as in progress" else "Mark as completed",
             "Rename",
             "Delete note"
@@ -478,12 +481,47 @@ class CourseMaterialsActivity : BaseActivity() {
             .setItems(options) { _, which ->
                 when (which) {
                     0 -> openLectureNote(note)
-                    1 -> toggleLectureNoteStatus(note)
-                    2 -> showRenameLectureNoteDialog(note)
-                    3 -> deleteLectureNote(note)
+                    1 -> convertLectureNoteToAudioNote(note)
+                    2 -> toggleLectureNoteStatus(note)
+                    3 -> showRenameLectureNoteDialog(note)
+                    4 -> deleteLectureNote(note)
                 }
             }
             .show()
+    }
+
+    private fun convertLectureNoteToAudioNote(note: LectureNoteEntity) {
+        val uid = auth.currentUser?.uid ?: return
+        val file = fileStorageManager.openAsFile(note.relativePath)
+        if (!file.exists()) {
+            Toast.makeText(this, "Lecture note file unavailable", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        Toast.makeText(this, "Converting lecture note to Audio Note...", Toast.LENGTH_SHORT).show()
+        val manager = PdfToSpeechManager.getInstance(applicationContext)
+        val text = manager.extractTextFromDocument(file)
+
+        val audioDir = File(filesDir, "audio_notes").apply { mkdirs() }
+        val audioFile = File(audioDir, "CONVERTED_${System.currentTimeMillis()}.wav")
+
+        manager.synthesizeTextToAudioFile(text, audioFile) { success ->
+            runOnUiThread {
+                if (success) {
+                    lifecycleScope.launch {
+                        notesRepository.saveUploadedAudio(
+                            sourceUri = Uri.fromFile(audioFile),
+                            userId = uid,
+                            courseId = note.courseId,
+                            title = "${note.title} (Audio)"
+                        )
+                        Toast.makeText(this@CourseMaterialsActivity, "Converted! Available in Audio Notes tab.", Toast.LENGTH_LONG).show()
+                    }
+                } else {
+                    Toast.makeText(this@CourseMaterialsActivity, "Failed to convert note to audio", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
     }
 
     private fun toggleLectureNoteStatus(note: LectureNoteEntity) {
